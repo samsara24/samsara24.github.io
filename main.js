@@ -60,6 +60,11 @@
     buttonLabel($('#language'), zh() ? 'Switch to English' : '切换到中文');
     buttonLabel(menuBtn,zh() ? '导航菜单' : 'Menu');
     buttonLabel(amber,zh() ? '摸摸琥珀' : 'Pet Amber');
+    document.querySelectorAll('.thumb').forEach(thumb => {
+      const title = zh() ? thumb.dataset.zh : thumb.dataset.title;
+      thumb.querySelector('img').alt = title;
+      buttonLabel(thumb, (zh() ? '放大查看 · ' : 'Enlarge · ') + title);
+    });
     $('meta[name="theme-color"]').content = isDark() ? '#172320' : '#fcfbf6';
     currentSection();
   }
@@ -87,6 +92,54 @@
       text.hidden = !text.hidden;
       btn.setAttribute('aria-expanded', String(!text.hidden));
     });
+  });
+
+  const archive = $('#archive');
+  const older = $('.older');
+  older.addEventListener('click', () => {
+    archive.hidden = !archive.hidden;
+    older.setAttribute('aria-expanded', String(!archive.hidden));
+  });
+
+  const viewer = $('#figure-viewer');
+  const large = $('#large-figure');
+  const scroller = $('.figure-scroll');
+  const zoomButton = $('.zoom');
+  function zoomView(on, x = .5, y = .5) {
+    viewer.classList.toggle('zoomed', on);
+    zoomButton.setAttribute('aria-pressed', String(on));
+    zoomButton.textContent = on ? (zh() ? '适应窗口' : 'Fit to window') : (zh() ? '原始尺寸' : 'Actual size');
+    scroller.scrollLeft = on ? x * large.clientWidth - scroller.clientWidth / 2 : 0;
+    scroller.scrollTop = on ? y * large.clientHeight - scroller.clientHeight / 2 : 0;
+  }
+  document.querySelectorAll('.thumb').forEach(thumb => {
+    thumb.addEventListener('click', e => {
+      if (!viewer.showModal || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      const data = thumb.dataset;
+      const title = zh() ? '图 ' + data.figure + ' · ' + data.zh : 'Fig. ' + data.figure + ' · ' + data.title;
+      $('#figure-title').textContent = title;
+      $('#source-page').href = data.pdf;
+      $('#source-page').textContent = zh() ? '原文第 ' + data.page + ' 页 ↗' : 'PDF · Page ' + data.page + ' ↗';
+      buttonLabel($('.dismiss'), zh() ? '关闭' : 'Close');
+      large.alt = title;
+      large.src = thumb.href;
+      viewer.showModal();
+      zoomView(false);
+    });
+  });
+  zoomButton.addEventListener('click', () => zoomView(!viewer.classList.contains('zoomed')));
+  large.addEventListener('click', e => {
+    const box = large.getBoundingClientRect();
+    zoomView(!viewer.classList.contains('zoomed'), (e.clientX - box.left) / box.width, (e.clientY - box.top) / box.height);
+  });
+  $('.dismiss').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', e => {
+    if (e.target === viewer) viewer.close();
+  });
+  viewer.addEventListener('close', () => {
+    viewer.classList.remove('zoomed');
+    large.removeAttribute('src');
   });
 
   const lines = [

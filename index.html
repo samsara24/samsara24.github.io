@@ -13,9 +13,9 @@
   <meta property="og:image" content="https://samsara24.github.io/assets/amber.webp">
   <link rel="canonical" href="https://samsara24.github.io/">
   <link rel="icon" href="assets/icon.png" type="image/png">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <script>try{const r=document.documentElement;if(localStorage.language==='zh-CN')r.lang='zh-CN';if(localStorage.theme==='dark')r.dataset.theme='dark'}catch{}</script>
-  <script src="main.js?v=2" defer></script>
+  <script src="main.js?v=3" defer></script>
 </head>
 <body id="top">
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -42,6 +42,7 @@
 <header><div class="wrap bar">
   <a href="#top" class="signature"><svg class="icon  fill" aria-hidden="true"><use href="#i-paw"/></svg><span lang="en">Ziang Chen</span><span lang="zh-CN">陈子昂</span></a>
   <nav id="navigation"><a href="#about"><span lang="en">About</span><span lang="zh-CN">关于我</span></a>
+<a href="#news"><span lang="en">News</span><span lang="zh-CN">动态</span></a>
 <a href="#experience"><span lang="en">Experience</span><span lang="zh-CN">经历</span></a>
 <a href="#publications"><span lang="en">Publications</span><span lang="zh-CN">论文</span></a>
 <a href="#education"><span lang="en">Education</span><span lang="zh-CN">教育</span></a></nav>
@@ -78,6 +79,21 @@
       <p lang="zh-CN">我研究<a href="https://nkcs.iops.ai/" class="" target="_blank" rel="noopener noreferrer">智能运维（AIOps）</a>。系统发出告警时，成千上万行日志里，哪几行能解释发生了什么？我关注如何让大模型找出这些线索，以及如何训练智能体用这些线索诊断故障。</p>
       <p class="life"><span lang="en">Say hello to my cat, <button class="meet" type="button">Amber</button>!</span><span lang="zh-CN">欢迎和我的小猫<button class="meet" type="button">琥珀</button>互动。</span></p>
     </section>
+    <section id="news">
+      <h2><span lang="en">News</span><span lang="zh-CN">近期动态</span><i></i></h2>
+      <ul class="updates"><li><time datetime="2026-09">2026.09</time><div><span lang="en">I completed my <a href="#experience">TikTok internship</a> in Shanghai, working on alert diagnosis.</span><span lang="zh-CN">结束在上海 <a href="#experience">TikTok</a> 的算法实习，期间主要研究告警诊断。</span></div></li>
+<li><time datetime="2026-06">2026.06</time><div><span lang="en">Our paper <a href="#paper-ration">RationAnomaly</a> appeared at IJCNN 2026.</span><span lang="zh-CN">我们的论文 <a href="#paper-ration">RationAnomaly</a> 发表于 IJCNN 2026。</span></div></li>
+<li><time datetime="2026-04">2026.04</time><div><span lang="en">Our paper <a href="#paper-rlog">R-Log</a> appeared in the Software Engineering in Practice track at ICSE 2026.</span><span lang="zh-CN">我们的论文 <a href="#paper-rlog">R-Log</a> 发表于 ICSE 2026 工业实践轨道（SEIP）。</span></div></li>
+</ul>
+      <ul class="updates" id="archive" hidden><li><time datetime="2026-01">2026.01</time><div><span lang="en">I joined <a href="#experience">TikTok</a> as an algorithm intern in Shanghai.</span><span lang="zh-CN">加入<a href="#experience">字节跳动 TikTok</a>，在上海开始算法实习。</span></div></li>
+<li><time datetime="2025-10">2025.10</time><div><span lang="en"><a href="#paper-logeval">LogEval</a> was published in <em>Empirical Software Engineering</em>.</span><span lang="zh-CN">我们的论文 <a href="#paper-logeval">LogEval</a> 发表于 <em>Empirical Software Engineering</em>。</span></div></li>
+<li><time datetime="2025-07">2025.07</time><div><span lang="en">I began a research internship at <a href="#experience">Huawei 2012 Labs</a> in Beijing.</span><span lang="zh-CN">加入北京的<a href="#experience">华为 2012 实验室</a>，研究大模型日志分析。</span></div></li>
+<li><time datetime="2024-10">2024.10</time><div><span lang="en">Our paper on <a href="#paper-automl">automated model selection for log anomaly detection</a> appeared at ASE 2024.</span><span lang="zh-CN">我们关于<a href="#paper-automl">日志异常检测自动化选模</a>的论文发表于 ASE 2024。</span></div></li>
+</ul>
+      <button type="button" class="older" aria-expanded="false" aria-controls="archive">
+        <span class="more"><span lang="en">Earlier news</span><span lang="zh-CN">更早动态</span></span><span class="less"><span lang="en">Show less</span><span lang="zh-CN">收起动态</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </section>
     <section id="experience">
       <h2><span lang="en">Experience</span><span lang="zh-CN">实习经历</span><i></i></h2>
       <article class="job">
@@ -94,34 +110,46 @@
     <section id="publications">
       <h2><span lang="en">Selected Publications</span><span lang="zh-CN">代表论文</span><i></i></h2>
       <div class="note"><span lang="en">* Equal contribution</span><span lang="zh-CN">* 共同第一作者</span></div>
-      <article class="paper">
-    <div class="thumb"><img src="assets/rlog.svg" alt="" width="160" height="104" loading="lazy"><span>ICSE ’26</span></div>
+      <article class="paper" id="paper-rlog">
+    <a class="thumb" href="assets/rlog-figure.webp" data-pdf="https://arxiv.org/pdf/2509.25987#page=4" data-page="4" data-figure="2" data-title="R-Log training and dataset construction" data-zh="R-Log 数据构建与训练流程" aria-haspopup="dialog">
+      <span class="fig-bar"><b>ICSE ’26</b><span>Fig. 2 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span></span>
+      <img src="assets/rlog-thumb.webp" width="2550" height="1210" alt="R-Log training and dataset construction" loading="lazy">
+    </a>
     <div class="paper-details"><h3><a href="https://arxiv.org/pdf/2509.25987" class="" target="_blank" rel="noopener noreferrer">R-Log: Incentivizing Log Analysis Capability in LLMs via Reasoning-based Reinforcement Learning</a></h3>
-    <p class="authors">Yilun Liu<sup>*</sup>, <strong><span lang="en">Ziang Chen</span><span lang="zh-CN">陈子昂</span></strong><sup>*</sup>, Song Xu, Minggui He, Shimin Tao, Weibin Meng, Yuming Xie, Tao Han, Chunguang Zhao, Jingzhou Du, Daimeng Wei, Shenglin Zhang, Yongqian Sun</p>
+    <p class="authors" dir="ltr">Yilun Liu<sup>*</sup>, <strong>Ziang Chen</strong><sup>*</sup>, Song Xu, Minggui He, Shimin Tao, Weibin Meng, Yuming Xie, Tao Han, Chunguang Zhao, Jingzhou Du, Daimeng Wei, Shenglin Zhang, Yongqian Sun</p>
     <p class="venue">ICSE 2026 · Software Engineering in Practice</p>
     <div class="actions"><a href="https://arxiv.org/pdf/2509.25987" class="" target="_blank" rel="noopener noreferrer"><svg class="icon " aria-hidden="true"><use href="#i-file"/></svg>PDF</a><a href="https://doi.org/10.1145/3786583.3786913" class="" target="_blank" rel="noopener noreferrer"><svg class="icon " aria-hidden="true"><use href="#i-arrow"/></svg>DOI</a><a href="https://github.com/lunyiliu/R-Log" class="" target="_blank" rel="noopener noreferrer"><svg class="icon  fill" aria-hidden="true"><use href="#i-github"/></svg>Code</a><button type="button" aria-expanded="false" aria-controls="info-rlog" data-summary><span lang="en">Summary</span><span lang="zh-CN">简介</span><span class="sign"></span></button></div>
     <p id="info-rlog" class="summary" hidden><span lang="en">We collected reasoning traces based on 13 strategies used by engineers. We then trained language models on those traces and rewarded correct answers across five log analysis tasks.</span><span lang="zh-CN">我们从工程师的排障习惯中归纳出 13 类分析策略，整理成推理样例，再用强化学习训练大模型完成五项日志分析任务。</span></p></div>
     </article>
-      <article class="paper">
-    <div class="thumb"><img src="assets/ration.svg" alt="" width="160" height="104" loading="lazy"><span>IJCNN ’26</span></div>
+      <article class="paper" id="paper-ration">
+    <a class="thumb" href="assets/ration-figure.webp" data-pdf="https://arxiv.org/pdf/2509.14693#page=1" data-page="1" data-figure="1" data-title="RationAnomaly framework" data-zh="RationAnomaly 整体框架" aria-haspopup="dialog">
+      <span class="fig-bar"><b>IJCNN ’26</b><span>Fig. 1 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span></span>
+      <img src="assets/ration-thumb.webp" width="1679" height="1462" alt="RationAnomaly framework" loading="lazy">
+    </a>
     <div class="paper-details"><h3><a href="https://arxiv.org/pdf/2509.14693" class="" target="_blank" rel="noopener noreferrer">RationAnomaly: Log Anomaly Detection with Rationality via Chain-of-Thought and Reinforcement Learning</a></h3>
-    <p class="authors">Song Xu, Yilun Liu, Minggui He, Mingchen Dai, <strong><span lang="en">Ziang Chen</span><span lang="zh-CN">陈子昂</span></strong>, Chunguang Zhao, Jingzhou Du, Shimin Tao, Weibin Meng, Mengyao Piao, Shenglin Zhang, Yongqian Sun, Boxing Chen, Daimeng Wei</p>
+    <p class="authors" dir="ltr">Song Xu, Yilun Liu, Minggui He, Mingchen Dai, <strong>Ziang Chen</strong>, Chunguang Zhao, Jingzhou Du, Shimin Tao, Weibin Meng, Mengyao Piao, Shenglin Zhang, Yongqian Sun, Boxing Chen, Daimeng Wei</p>
     <p class="venue">IJCNN 2026 · International Joint Conference on Neural Networks</p>
     <div class="actions"><a href="https://arxiv.org/pdf/2509.14693" class="" target="_blank" rel="noopener noreferrer"><svg class="icon " aria-hidden="true"><use href="#i-file"/></svg>PDF</a><a href="https://arxiv.org/abs/2509.14693" class="" target="_blank" rel="noopener noreferrer"><svg class="icon " aria-hidden="true"><use href="#i-arrow"/></svg>arXiv</a><button type="button" aria-expanded="false" aria-controls="info-ration" data-summary><span lang="en">Summary</span><span lang="zh-CN">简介</span><span class="sign"></span></button></div>
     <p id="info-ration" class="summary" hidden><span lang="en">An anomaly detector can give the right label for the wrong reason. We trained a model to explain its decisions using expert-reviewed examples and rewards for both accuracy and logical consistency.</span><span lang="zh-CN">模型判断对了异常，给出的理由却可能有误。我们用专家复核过的样例训练模型，再同时奖励正确的判断和逻辑一致的解释。</span></p></div>
     </article>
-      <article class="paper">
-    <div class="thumb"><img src="assets/logeval.svg" alt="" width="160" height="104" loading="lazy"><span>EMSE ’25</span></div>
+      <article class="paper" id="paper-logeval">
+    <a class="thumb" href="assets/logeval-figure.webp" data-pdf="https://nkcs.iops.ai/wp-content/uploads/2026/01/LogEval-A-comprehensive-benchmark-suite-for-LLMs-in-log-analysis.pdf#page=10" data-page="10" data-figure="2" data-title="LogEval evaluation framework" data-zh="LogEval 评测框架" aria-haspopup="dialog">
+      <span class="fig-bar"><b>EMSE ’25</b><span>Fig. 2 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span></span>
+      <img src="assets/logeval-thumb.webp" width="1416" height="463" alt="LogEval evaluation framework" loading="lazy">
+    </a>
     <div class="paper-details"><h3><a href="https://nkcs.iops.ai/wp-content/uploads/2026/01/LogEval-A-comprehensive-benchmark-suite-for-LLMs-in-log-analysis.pdf" class="" target="_blank" rel="noopener noreferrer">LogEval: A comprehensive benchmark suite for LLMs in log analysis</a></h3>
-    <p class="authors">Tianyu Cui, Shiyu Ma, <strong><span lang="en">Ziang Chen</span><span lang="zh-CN">陈子昂</span></strong>, Tong Xiao, Chenyu Zhao, Shimin Tao, Yilun Liu, Shenglin Zhang, Duoming Lin, Changchang Liu, Yuzhe Cai, Weibin Meng, Yongqian Sun, Dan Pei</p>
+    <p class="authors" dir="ltr">Tianyu Cui, Shiyu Ma, <strong>Ziang Chen</strong>, Tong Xiao, Chenyu Zhao, Shimin Tao, Yilun Liu, Shenglin Zhang, Duoming Lin, Changchang Liu, Yuzhe Cai, Weibin Meng, Yongqian Sun, Dan Pei</p>
     <p class="venue">Empirical Software Engineering · 30, 173 (2025)</p>
     <div class="actions"><a href="https://nkcs.iops.ai/wp-content/uploads/2026/01/LogEval-A-comprehensive-benchmark-suite-for-LLMs-in-log-analysis.pdf" class="" target="_blank" rel="noopener noreferrer"><svg class="icon " aria-hidden="true"><use href="#i-file"/></svg>PDF</a><a href="https://doi.org/10.1007/s10664-025-10701-6" class="" target="_blank" rel="noopener noreferrer"><svg class="icon " aria-hidden="true"><use href="#i-arrow"/></svg>DOI</a><button type="button" aria-expanded="false" aria-controls="info-logeval" data-summary><span lang="en">Summary</span><span lang="zh-CN">简介</span><span class="sign"></span></button></div>
     <p id="info-logeval" class="summary" hidden><span lang="en">LogEval compares language models on four tasks under the same evaluation protocol. It tests how well models parse logs, detect anomalies, diagnose faults and summarize events in English and Chinese.</span><span lang="zh-CN">LogEval 在统一的中英文评测条件下，比较大模型在日志解析、异常检测、故障诊断和摘要生成四项任务上的表现。</span></p></div>
     </article>
-      <article class="paper">
-    <div class="thumb"><img src="assets/automl.svg" alt="" width="160" height="104" loading="lazy"><span>ASE ’24</span></div>
+      <article class="paper" id="paper-automl">
+    <a class="thumb" href="assets/automl-figure.webp" data-pdf="https://nkcs.iops.ai/wp-content/uploads/2024/12/automl.pdf#page=5" data-page="5" data-figure="2" data-title="LogCraft anomaly detection pipeline" data-zh="LogCraft 异常检测流程" aria-haspopup="dialog">
+      <span class="fig-bar"><b>ASE ’24</b><span>Fig. 2 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span></span>
+      <img src="assets/automl-thumb.webp" width="3810" height="1147" alt="LogCraft anomaly detection pipeline" loading="lazy">
+    </a>
     <div class="paper-details"><h3><a href="https://nkcs.iops.ai/wp-content/uploads/2024/12/automl.pdf" class="" target="_blank" rel="noopener noreferrer">End-to-End AutoML for Unsupervised Log Anomaly Detection</a></h3>
-    <p class="authors">Shenglin Zhang, Yuhe Ji, Jiaqi Luan, Xiaohui Nie, <strong><span lang="en">Ziang Chen</span><span lang="zh-CN">陈子昂</span></strong>, Minghua Ma, Yongqian Sun, Dan Pei</p>
+    <p class="authors" dir="ltr">Shenglin Zhang, Yuhe Ji, Jiaqi Luan, Xiaohui Nie, <strong>Ziang Chen</strong>, Minghua Ma, Yongqian Sun, Dan Pei</p>
     <p class="venue">ASE 2024 · Automated Software Engineering</p>
     <div class="actions"><a href="https://nkcs.iops.ai/wp-content/uploads/2024/12/automl.pdf" class="" target="_blank" rel="noopener noreferrer"><svg class="icon " aria-hidden="true"><use href="#i-file"/></svg>PDF</a><a href="https://doi.org/10.1145/3691620.3695535" class="" target="_blank" rel="noopener noreferrer"><svg class="icon " aria-hidden="true"><use href="#i-arrow"/></svg>DOI</a><button type="button" aria-expanded="false" aria-controls="info-automl" data-summary><span lang="en">Summary</span><span lang="zh-CN">简介</span><span class="sign"></span></button></div>
     <p id="info-automl" class="summary" hidden><span lang="en">Different logs call for different anomaly detectors. We use the properties of a new dataset and results from earlier datasets to recommend a detector and tune it automatically.</span><span lang="zh-CN">不同日志数据集适合的异常检测模型各不相同。我们用新数据集的特征和历史实验结果推荐模型，并自动调节参数。</span></p></div>
@@ -137,5 +165,15 @@
     <footer><span>© 2026 <span lang="en">Ziang Chen</span><span lang="zh-CN">陈子昂</span></span><a href="#top"><span lang="en">Back to top</span><span lang="zh-CN">回到顶部</span><svg class="icon " aria-hidden="true"><use href="#i-up"/></svg></a></footer>
   </main>
 </div>
+<dialog id="figure-viewer" aria-labelledby="figure-title">
+  <div class="figure-top"><h3 id="figure-title"></h3>
+    <button type="button" class="dismiss" autofocus><svg class="icon " aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="figure-scroll" tabindex="0"><img alt="" id="large-figure"></div>
+  <div class="figure-bottom">
+    <a id="source-page" target="_blank" rel="noopener noreferrer"></a>
+    <button type="button" class="zoom" aria-pressed="false"></button>
+  </div>
+</dialog>
 </body>
 </html>
