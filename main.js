@@ -1,0 +1,111 @@
+(() => {
+  const root = document.documentElement;
+  const $ = s => document.querySelector(s);
+  const zh = () => root.lang === 'zh-CN';
+  const isDark = () => root.dataset.theme === 'dark';
+  const links = Array.from(document.querySelectorAll('nav a'));
+  const menu = $('#navigation');
+  const menuBtn = $('#toggle');
+  const amber = $('#amber');
+  const bubble = $('.speech');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  function remember(key, value) {
+    try { localStorage.setItem(key, value); } catch { /* Local preview or private mode */ }
+  }
+
+  function setMenu(open) {
+    menu.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+  }
+  menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  document.addEventListener('click', e => {
+    if (!menuBtn.contains(e.target)) setMenu(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.classList.contains('open')) {
+      setMenu(false);
+      menuBtn.focus();
+    }
+  });
+  document.querySelector('header').addEventListener('focusout', e => {
+    if (!e.currentTarget.contains(e.relatedTarget)) setMenu(false);
+  });
+
+  function currentSection() {
+    const end = window.scrollY + innerHeight >= root.scrollHeight - 3;
+    const active = end ? links.at(-1) : links.filter(a =>
+      $(a.hash).getBoundingClientRect().top < innerHeight * 0.24 + 42
+    ).at(-1) || links[0];
+    for (const a of links) {
+      if (a === active) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    }
+  }
+  addEventListener('scroll', currentSection, {passive:true});
+  addEventListener('resize', currentSection);
+  addEventListener('load', currentSection);
+
+  function buttonLabel(btn, label) {
+    btn.title = label;
+    btn.setAttribute('aria-label', label);
+  }
+  function updateLanguage() {
+    document.title = zh() ? '陈子昂 · Ziang Chen | 南开大学' : 'Ziang Chen · 陈子昂 | Nankai University';
+    buttonLabel($('#theme'), zh() ? (isDark() ? '切换浅色' : '切换深色') : (isDark() ? 'Light mode' : 'Dark mode'));
+    buttonLabel($('#language'), zh() ? 'Switch to English' : '切换到中文');
+    buttonLabel(menuBtn,zh() ? '导航菜单' : 'Menu');
+    buttonLabel(amber,zh() ? '摸摸琥珀' : 'Pet Amber');
+    $('meta[name="theme-color"]').content = isDark() ? '#172320' : '#fcfbf6';
+    currentSection();
+  }
+  $('#theme').addEventListener('click', () => {
+    root.dataset.theme = isDark() ? 'light' : 'dark';
+    remember('theme', root.dataset.theme);
+    updateLanguage();
+  });
+  $('#language').addEventListener('click', () => {
+    bubble.classList.remove('show');
+    const reading = Array.from(document.querySelectorAll('section, .paper')).filter(
+      el => el.getBoundingClientRect().top < 140
+    ).at(-1);
+    const before = reading?.getBoundingClientRect().top;
+    root.lang = zh() ? 'en' : 'zh-CN';
+    remember('language', root.lang);
+    if (reading && scrollY > 10) {
+      scrollBy({top: reading.getBoundingClientRect().top - before, behavior:'instant'});
+    }
+    updateLanguage();
+  });
+  document.querySelectorAll('[data-summary]').forEach(btn => {
+    const text = document.getElementById(btn.getAttribute('aria-controls'));
+    btn.addEventListener('click', () => {
+      text.hidden = !text.hidden;
+      btn.setAttribute('aria-expanded', String(!text.hidden));
+    });
+  });
+
+  const lines = [
+    ['Hi, I’m Amber!', '喵，我是琥珀！'],
+    ['I supervise the keyboard.', '我负责看管键盘。'],
+    ['Alert! Empty food bowl.', '收到告警，猫碗空了！'],
+    ['False alarm. Just hungry.', '误报，是我又馋了。'],
+    ['Incident resolved. Nap time!', '故障已解决，睡觉啦。']
+  ];
+  let turn = 0, hideTimer;
+  function pet() {
+    clearTimeout(hideTimer);
+    if (amber.getBoundingClientRect().top < 95 || amber.getBoundingClientRect().bottom > innerHeight)
+      window.scrollTo({top:0,behavior:reduceMotion.matches ? 'instant' : 'smooth'});
+    bubble.textContent = lines[turn++ % lines.length][zh() ? 1 : 0];
+    bubble.classList.add('show');
+    if (!reduceMotion.matches && amber.animate) {
+      amber.animate([{transform:'scale(1)'},{transform:'scale(.96) rotate(-6deg)'},{transform:'scale(1.03) rotate(3deg)'},{transform:'scale(1)'}],{duration:460});
+      for (const el of document.querySelectorAll('.twinkle')) {
+        el.animate([{transform:'scale(1)'},{transform:'scale(1.55) rotate(70deg)'},{transform:'scale(1) rotate(90deg)'}],{duration:480});
+      }
+    }
+    hideTimer = setTimeout(() => bubble.classList.remove('show'),3200);
+  }
+  document.querySelectorAll('.meet, #amber').forEach(button => button.addEventListener('click',pet));
+  updateLanguage();
+})();
