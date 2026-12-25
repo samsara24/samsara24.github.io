@@ -49,8 +49,13 @@
     btn.title = label;
     btn.setAttribute('aria-label', label);
   }
+  const description = $('meta[name="description"]');
+  const englishDescription = description.content;
   function updateLanguage() {
-    document.title = zh() ? '陈子昂 · Ziang Chen | 南开大学' : 'Ziang Chen · 陈子昂 | Nankai University';
+    document.title = zh() ? '陈子昂 | 南开大学' : 'Ziang Chen | Nankai University';
+    $('meta[property="og:title"]').content = document.title;
+    description.content = zh() ? '陈子昂，南开大学软件工程硕士研究生，研究智能运维、日志分析、强化学习与故障诊断智能体。' : englishDescription;
+    $('meta[property="og:description"]').content = description.content;
     buttonLabel($('#theme'), zh() ? (isDark() ? '切换浅色' : '切换深色') : (isDark() ? 'Light mode' : 'Dark mode'));
     buttonLabel($('#language'), zh() ? 'Switch to English' : '切换到中文');
     buttonLabel(menuBtn,zh() ? '导航菜单' : 'Menu');
