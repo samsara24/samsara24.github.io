@@ -60,12 +60,13 @@
     buttonLabel($('#language'), zh() ? 'Switch to English' : '切换到中文');
     buttonLabel(menuBtn,zh() ? '导航菜单' : 'Menu');
     buttonLabel(amber,zh() ? '摸摸琥珀' : 'Pet Amber');
+    $('#amber img').alt = zh() ? '陈子昂和琥珀' : 'Ziang Chen with Amber';
     document.querySelectorAll('.thumb').forEach(thumb => {
       const title = zh() ? thumb.dataset.zh : thumb.dataset.title;
       thumb.querySelector('img').alt = title;
       buttonLabel(thumb, (zh() ? '放大查看 · ' : 'Enlarge · ') + title);
     });
-    $('meta[name="theme-color"]').content = isDark() ? '#172320' : '#fcfbf6';
+    $('meta[name="theme-color"]').content = isDark() ? '#172320' : '#fbfaf7';
     currentSection();
   }
   $('#theme').addEventListener('click', () => {
@@ -156,12 +157,6 @@
       window.scrollTo({top:0,behavior:reduceMotion.matches ? 'instant' : 'smooth'});
     bubble.textContent = lines[turn++ % lines.length][zh() ? 1 : 0];
     bubble.classList.add('show');
-    if (!reduceMotion.matches && amber.animate) {
-      amber.animate([{transform:'scale(1)'},{transform:'scale(.96) rotate(-6deg)'},{transform:'scale(1.03) rotate(3deg)'},{transform:'scale(1)'}],{duration:460});
-      for (const el of document.querySelectorAll('.twinkle')) {
-        el.animate([{transform:'scale(1)'},{transform:'scale(1.55) rotate(70deg)'},{transform:'scale(1) rotate(90deg)'}],{duration:480});
-      }
-    }
     hideTimer = setTimeout(() => bubble.classList.remove('show'),3200);
   }
   document.querySelectorAll('.meet, #amber').forEach(button => button.addEventListener('click',pet));
